@@ -7,4 +7,6 @@ automate and/or aid doctors in clinical diagnosis by using image processing and 
 methods. This article explains how to identify eye disorders using different image processing and machine
 learning methods. The suggested deep neural network model aids in the early detection of illnesses
 including Cataract, Diabetic Retinopathy, and Glaucoma. It may prompt people to seek the advice of an
-ophthalmologist for a screening. The suggested CNN model is simpler, more precise, and quicker.
+ophthalmologist for a screening. 
+
+**Known problem:** the notebook loads 9,544 images from only 4,923 different files and splits them at random, so on average 79% of test images are also in the training set. The 82.4% test accuracy is inflated by an unknown amount. No comparison with other models was run.

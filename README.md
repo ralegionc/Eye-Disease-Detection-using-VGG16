@@ -12,7 +12,11 @@ Training a network from nothing needs millions of pictures. Instead I borrow one
 
 So the trained layers are kept and frozen, and only a small new part on top is trained to name the four groups. This is called **transfer learning**. It's why this runs in minutes on a free machine instead of days on a cluster.
 
-The pictures are resized to 224 by 224 pixels, which is what the network expects, and the program is tested only on photographs it never saw while learning.
+The pictures are resized to 224 by 224 pixels, which is what the network expects, and 955 of them are set aside for testing.
+
+## How well does it work?
+
+The notebook shows 82.4% right on those 955. **Don't read much into that.** The table it reads lists most photographs twice, and the split is random, so about 79% of the test photographs had an identical copy in the training set. This is called **data leakage**. A fair test would remove the copies and keep each patient on one side only. I haven't done that yet, so the real figure is unknown.
 
 ## Try it yourself
 
@@ -29,11 +33,11 @@ If you want to understand one thing from this notebook, make it the moment the b
 - **This is not a diagnosis.** It's a student project, and it must never be used on a real patient.
 - **A real eye can have several things wrong at once.** Four tidy groups is not how medicine works.
 - **Photographs come from particular cameras and clinics.** A program trained on one set often does much worse on another.
-- **No numbers are quoted here** because the notebook's own results weren't saved with it.
+- **The labels have mistakes.** The rule for diabetic damage says yes to every eye of a diabetic patient, even when the doctor's note for that eye mentions none.
 
 ## A related project
 
-I did a longer version of this with a bigger collection and a full breakdown of what it gets right and wrong, in [Ocular-Disease-Recognition](https://github.com/ralegionc/Ocular-Disease-Recognition). Start there if you want numbers.
+[Ocular-Disease-Recognition](https://github.com/ralegionc/Ocular-Disease-Recognition) uses the same photographs and breaks the result down by disease. It has the same leakage problem.
 
 ## Finding your way around the code
 
